@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <!-- Hace que la página se vea bien en celular (casi todo el tráfico de anuncios es móvil) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cuánto darle de comer a tu perro con BARF</title>
+  <meta name="description" content="Pon el peso y la edad de tu perro y en 1 minuto sabes cuántos gramos de carne, hueso, vísceras y verdura darle cada día.">
+
+  <!-- ===== GoatCounter =====
+       Mismo contador que la landing de reposteras (cuenta renderedco).
+       Las visitas de esta página aparecen como /barf/ y los eventos llevan
+       el prefijo "barf-" para no mezclarlos con los de reposteras.
+       Panel: https://renderedco.goatcounter.com -->
+  <script data-goatcounter="https://renderedco.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
+
+  <style>
+    :root {
+      --fondo: #f6f8f2;
+      --texto: #26301f;
+      --suave: #5f6b55;
+      --acento: #2f7d4f;
+      --acento-oscuro: #23633e;
+      --tarjeta: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--fondo);
+      color: var(--texto);
+      line-height: 1.5;
+    }
+    main { max-width: 560px; margin: 0 auto; padding: 32px 16px 48px; }
+    h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 12px; }
+    .sub { font-size: 1.15rem; color: var(--suave); margin: 0 0 28px; }
+    .dudas { list-style: none; padding: 0; margin: 0 0 28px; }
+    .dudas li {
+      background: var(--tarjeta); border-radius: 12px; padding: 12px 14px;
+      margin-bottom: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.06);
+    }
+    .dudas li::before { content: "? "; color: var(--acento); font-weight: 700; }
+    h2 { font-size: 1.2rem; margin: 0 0 8px; }
+    .pasos { padding-left: 20px; margin: 0 0 20px; }
+    .destacado { font-weight: 700; margin: 0 0 28px; }
+    .boton {
+      display: block; width: 100%; border: 0; border-radius: 14px;
+      padding: 18px; font-size: 1.15rem; font-weight: 700; cursor: pointer;
+      background: var(--acento); color: #fff;
+    }
+    .boton:hover { background: var(--acento-oscuro); }
+    .nota { text-align: center; color: var(--suave); font-size: .9rem; margin-top: 10px; }
+    .aviso { color: var(--suave); font-size: .85rem; margin-top: 28px; text-align: center; }
+
+    /* Ventana que aparece al tocar el botón */
+    .fondo-modal {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,.45);
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    .fondo-modal.visible { display: flex; }
+    .modal { background: var(--tarjeta); border-radius: 16px; padding: 24px; max-width: 420px; width: 100%; }
+    .modal input {
+      width: 100%; padding: 14px; font-size: 1rem; border: 1px solid #ddd;
+      border-radius: 10px; margin: 12px 0;
+    }
+    .cerrar { background: none; border: 0; color: var(--suave); margin-top: 8px; cursor: pointer; width: 100%; }
+    .oculto { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>¿Le das BARF a tu perro y no sabes si las cantidades están bien?</h1>
+    <p class="sub">Pon el peso, la edad y la actividad de tu perro y en 1 minuto sabes cuántos gramos de carne, hueso, vísceras y verdura darle cada día.</p>
+
+    <ul class="dudas">
+      <li>"Le doy más o menos lo que me dijeron en la tienda"</li>
+      <li>"Uso una tabla de internet y nunca sé si sirve para mi perro"</li>
+      <li>"Cada semana vuelvo a hacer las cuentas para comprar"</li>
+    </ul>
+
+    <h2>Cómo funciona</h2>
+    <ol class="pasos">
+      <li>Cargas los datos de tu perro.</li>
+      <li>Te dice los gramos diarios de cada grupo, con proporciones BARF estándar.</li>
+      <li>Te arma el plan de la semana y la lista de compras, lista para el celular.</li>
+    </ol>
+    <p class="destacado">Sin cuentas. Sin suscripción. Pago único.</p>
+
+    <button class="boton" id="botonPrecio">Quiero el plan de mi perro · USD 9</button>
+    <p class="nota">Funciona en cualquier celular o computadora.</p>
+
+    <p class="aviso">Es una guía basada en proporciones BARF de uso común. No reemplaza la consulta con tu veterinario.</p>
+  </main>
+
+  <!-- Ventana honesta: aclara que todavía no está lista y pide el mail -->
+  <div class="fondo-modal" id="modal">
+    <div class="modal">
+      <div id="pasoFormulario">
+        <h2>Todavía la estamos terminando 🐶</h2>
+        <p>Deja tu correo y te avisamos primero, con <strong>30% de descuento de lanzamiento</strong>. No te cobramos nada ahora.</p>
+
+        <!-- ===== Formspree =====
+             Mismo formulario que reposteras. El campo oculto "producto"
+             dice de qué landing vino cada correo. -->
+        <form id="formulario" action="https://formspree.io/f/mgakgwjo" method="POST">
+          <input type="email" name="email" placeholder="tu@correo.com" required>
+          <input type="hidden" name="producto" value="barf">
+          <input type="hidden" name="pais_anuncio" id="origen">
+          <button class="boton" type="submit">Avísame</button>
+        </form>
+        <p class="nota">Solo te escribimos por esto. Nada de spam.</p>
+      </div>
+
+      <div id="pasoGracias" class="oculto">
+        <h2>¡Listo! 🎉</h2>
+        <p>Te vamos a escribir apenas esté disponible, con tu descuento.</p>
+      </div>
+
+      <button class="cerrar" id="cerrar">Cerrar</button>
+    </div>
+  </div>
+
+  <script>
+    // Registra un evento en GoatCounter sin romper la página si el contador no cargó
+    function contar(nombre) {
+      if (window.goatcounter && window.goatcounter.count) {
+        window.goatcounter.count({ path: nombre, title: nombre, event: true });
+      }
+    }
+
+    const modal = document.getElementById('modal');
+    const formulario = document.getElementById('formulario');
+
+    // Guarda de qué anuncio vino la visita (lo agrega Meta en la dirección: ?utm_campaign=...)
+    document.getElementById('origen').value = location.search;
+
+    // 1) Tocó el botón con el precio: esta es la señal más importante del test
+    document.getElementById('botonPrecio').addEventListener('click', () => {
+      contar('barf-click-precio');
+      modal.classList.add('visible');
+    });
+
+    document.getElementById('cerrar').addEventListener('click', () => {
+      modal.classList.remove('visible');
+    });
+
+    // 2) Dejó el correo: lo mandamos a Formspree sin salir de la página
+    formulario.addEventListener('submit', async (evento) => {
+      evento.preventDefault();
+      const respuesta = await fetch(formulario.action, {
+        method: 'POST',
+        body: new FormData(formulario),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (respuesta.ok) {
+        contar('barf-mail-enviado');
+        document.getElementById('pasoFormulario').classList.add('oculto');
+        document.getElementById('pasoGracias').classList.remove('oculto');
+      } else {
+        alert('No se pudo enviar. Intenta de nuevo, por favor.');
+      }
+    });
+  </script>
+</body>
+</html>
