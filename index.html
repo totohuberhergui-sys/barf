@@ -17,11 +17,11 @@
 
   <style>
     :root {
-      --fondo: #f6f8f2;
-      --texto: #26301f;
+      --fondo: #fbf6ee;
+      --texto: #1d2f57;
       --suave: #5f6b55;
-      --acento: #2f7d4f;
-      --acento-oscuro: #23633e;
+      --acento: #1d2f57;
+      --acento-oscuro: #14213f;
       --tarjeta: #ffffff;
     }
     * { box-sizing: border-box; }
@@ -32,7 +32,7 @@
       color: var(--texto);
       line-height: 1.5;
     }
-    main { max-width: 560px; margin: 0 auto; padding: 32px 16px 48px; }
+    main { max-width: 560px; margin: 0 auto; padding: 16px 16px 48px; }
     h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 12px; }
     .sub { font-size: 1.15rem; color: var(--suave); margin: 0 0 28px; }
     .dudas { list-style: none; padding: 0; margin: 0 0 28px; }
@@ -66,13 +66,19 @@
     }
     .cerrar { background: none; border: 0; color: var(--suave); margin-top: 8px; cursor: pointer; width: 100%; }
     .oculto { display: none; }
+    .portada { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; margin: 0 0 16px; }
+    .portada img { display: block; width: 100%; height: auto; border-radius: 16px; }
   </style>
 </head>
 <body>
   <main>
-    <h1>¿Le das BARF a tu perro y no sabes si las cantidades están bien?</h1>
-    <p class="sub">Pon el peso, la edad y la actividad de tu perro y en 1 minuto sabes cuántos gramos de carne, hueso, vísceras y verdura darle cada día.</p>
+    <!-- Portada: toda la imagen funciona como botón y abre la ventana del mail -->
+    <button class="portada" id="botonImagen" aria-label="Quiero el plan de mi perro, USD 9">
+      <img src="portada.jpg" width="1122" height="1402"
+           alt="¿Le das BARF a tu perro a ojo? Pon su peso, edad y actividad y en 1 minuto sabes cuántos gramos darle cada día. Quiero el plan de mi perro, USD 9.">
+    </button>
 
+    <!-- Botón real más chico, por si alguien no se da cuenta de que la imagen se toca -->
     <button class="boton" id="botonPrecio">Quiero el plan de mi perro · USD 9</button>
     <p class="nota">Funciona en cualquier celular o computadora.</p>
     <div style="height:28px"></div>
@@ -138,9 +144,12 @@
     document.getElementById('origen').value = location.search;
 
     // 1) Tocó el botón con el precio: esta es la señal más importante del test
-    document.getElementById('botonPrecio').addEventListener('click', () => {
-      contar('barf-click-precio');
-      modal.classList.add('visible');
+    // La imagen y el botón cuentan como el mismo evento
+    ['botonImagen', 'botonPrecio'].forEach((id) => {
+      document.getElementById(id).addEventListener('click', () => {
+        contar('barf-click-precio');
+        modal.classList.add('visible');
+      });
     });
 
     document.getElementById('cerrar').addEventListener('click', () => {
