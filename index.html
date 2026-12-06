@@ -65,6 +65,20 @@
       border-radius: 10px; margin: 12px 0;
     }
     .cerrar { background: none; border: 0; color: var(--suave); margin-top: 8px; cursor: pointer; width: 100%; }
+    .ejemplo { background: #fff; border-radius: 18px; padding: 20px 18px; margin: 0 0 28px; box-shadow: 0 2px 10px rgba(0,0,0,.07); }
+    .ej-titulo { font-weight: 800; font-size: 1.2rem; margin: 0; }
+    .ej-sub { color: var(--suave); margin: 2px 0 14px; font-size: .95rem; }
+    .ej-total { display: flex; justify-content: space-between; align-items: baseline; background: var(--fondo); border-radius: 12px; padding: 10px 14px; margin-bottom: 8px; }
+    .ej-total strong { font-size: 1.6rem; color: var(--acento); }
+    .ej-filas, .ej-semana, .ej-compras { list-style: none; padding: 0; margin: 0; }
+    .ej-filas li { display: flex; justify-content: space-between; padding: 7px 4px; border-bottom: 1px solid #eee; }
+    .ej-seccion { font-weight: 700; margin: 16px 0 6px; }
+    .ej-semana li { padding: 5px 4px; }
+    .ej-semana span { display: inline-block; width: 42px; font-weight: 700; color: var(--acento); }
+    .ej-mas { color: var(--suave); font-style: italic; }
+    .ej-compras li { padding: 5px 4px; }
+    .ej-compras li::before { content: "☐ "; color: var(--suave); }
+    .ej-link { background: none; border: 0; padding: 14px 0 0; font-size: 1rem; font-weight: 700; color: var(--acento); cursor: pointer; text-decoration: underline; }
     .oculto { display: none; }
     .portada { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; margin: 0 0 16px; }
     .portada img { display: block; width: 100%; height: auto; border-radius: 16px; }
@@ -80,6 +94,37 @@
 
     <p class="nota">Toca la imagen para reservar el tuyo · Funciona en cualquier celular o computadora.</p>
     <div style="height:28px"></div>
+
+    <!-- Ejemplo del producto: muestra qué recibe la persona -->
+    <section class="ejemplo">
+      <p class="ej-titulo">Ejemplo: el plan de Toby</p>
+      <p class="ej-sub">20 kg · adulto · actividad moderada</p>
+
+      <div class="ej-total"><span>Por día</span><strong>500 g</strong></div>
+      <ul class="ej-filas">
+        <li><span>Carne</span><b>350 g</b></li>
+        <li><span>Hueso carnoso</span><b>50 g</b></li>
+        <li><span>Vísceras (25 g de hígado)</span><b>50 g</b></li>
+        <li><span>Verdura y fruta</span><b>50 g</b></li>
+      </ul>
+
+      <p class="ej-seccion">Plan de la semana</p>
+      <ul class="ej-semana">
+        <li><span>Lun</span>Pollo + alitas + hígado de pollo</li>
+        <li><span>Mar</span>Res + costilla + corazón</li>
+        <li><span>Mié</span>Pollo + cuello + riñón</li>
+        <li class="ej-mas">… y así hasta el domingo</li>
+      </ul>
+
+      <p class="ej-seccion">Lista de compras (7 días)</p>
+      <ul class="ej-compras">
+        <li>Carne de pollo y res · <b>2,45 kg</b></li>
+        <li>Alitas, cuellos y costilla · <b>350 g</b></li>
+        <li>Hígado y otras vísceras · <b>350 g</b></li>
+        <li>Verdura y fruta · <b>350 g</b></li>
+      </ul>
+      <button class="ej-link" id="botonEjemplo">Quiero el plan de mi perro →</button>
+    </section>
 
     <ul class="dudas">
       <li>"Le doy más o menos lo que me dijeron en la tienda"</li>
@@ -143,7 +188,7 @@
 
     // 1) Tocó el botón con el precio: esta es la señal más importante del test
     // La imagen y el botón cuentan como el mismo evento
-    ['botonImagen'].forEach((id) => {
+    ['botonImagen', 'botonEjemplo'].forEach((id) => {
       document.getElementById(id).addEventListener('click', () => {
         contar('barf-click-precio');
         modal.classList.add('visible');
