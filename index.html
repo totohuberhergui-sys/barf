@@ -78,9 +78,7 @@
            alt="¿Le das BARF a tu perro a ojo? Pon su peso, edad y actividad y en 1 minuto sabes cuántos gramos darle cada día. Quiero el plan de mi perro, USD 9.">
     </button>
 
-    <!-- Botón real más chico, por si alguien no se da cuenta de que la imagen se toca -->
-    <button class="boton" id="botonPrecio">Quiero el plan de mi perro · USD 9</button>
-    <p class="nota">Funciona en cualquier celular o computadora.</p>
+    <p class="nota">Toca la imagen para reservar el tuyo · Funciona en cualquier celular o computadora.</p>
     <div style="height:28px"></div>
 
     <ul class="dudas">
@@ -145,7 +143,7 @@
 
     // 1) Tocó el botón con el precio: esta es la señal más importante del test
     // La imagen y el botón cuentan como el mismo evento
-    ['botonImagen', 'botonPrecio'].forEach((id) => {
+    ['botonImagen'].forEach((id) => {
       document.getElementById(id).addEventListener('click', () => {
         contar('barf-click-precio');
         modal.classList.add('visible');
